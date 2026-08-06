@@ -1,75 +1,75 @@
-# React + TypeScript + Vite
+# Fake E-Commerce Product Catalog (No Cart)
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A fast, clean, and responsive retail product catalog application inspired by Shopify's modern design aesthetic. Built with React, TypeScript, Ant Design, and FakeStoreAPI.
 
-Currently, two official plugins are available:
+🚀 **Live Demo:** [https://fake-e-commerce-product-catalog.vercel.app](https://fake-e-commerce-product-catalog.vercel.app)
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+---
 
-## React Compiler
+## ❓ What Is This?
+A lightweight, frontend-only product catalog application designed to display items with high-fidelity UI, responsive grids, category filtering, keyword searching, price/rating sorting, and interactive product specification modals.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## 🎯 Why Was This Created?
+* **Clean Frontend Architecture:** Built using **Atomic & Domain-Driven Design** principles and **SOLID** software practices in React.
+* **Minimalist Retail Design:** Delivers a modern Shopify-inspired UI experience focused on clarity, performance, and accessibility without shopping cart complexity.
+* **Performance Optimized:** Configured with custom vendor chunking, code splitting, and optimized asset bundling using Vite and Ant Design.
 
-## Expanding the ESLint configuration
+## 🌐 Where Do We Get Data From?
+All catalog data, categories, prices, ratings, and product imagery are dynamically fetched in real-time from **[FakeStoreAPI](https://fakestoreapi.com/)** — a free, open-source RESTful API designed for testing e-commerce frontend applications.
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+---
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+## ✨ Key Features
+* 🔍 **Real-time Search:** Instantly filter products by title or description.
+* 🏷️ **Category Filter:** Browse across categories (Electronics, Jewelery, Men's & Women's Clothing).
+* ↕️ **Smart Sorting:** Order products by price (Low to High / High to Low) or rating.
+* 📄 **Product Specifications Modal:** Interactive modal displaying structured product specs and customer reviews.
+* 📱 **Responsive Layout:** Grid layout built with Ant Design for seamless desktop and mobile experiences.
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+---
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+## 🛠️ Tech Stack
+* **Framework:** React + Vite + TypeScript
+* **UI Framework:** Ant Design (AntD v5) + `@ant-design/icons`
+* **HTTP Client:** Axios
+* **Deployment:** Vercel
 
+---
+
+## 📁 Project Structure
+```text
+src/
+├── components/         # Reusable UI primitives (Atoms, Molecules)
+│   ├── atoms/          # Base loaders, error alerts
+│   └── molecules/      # Search bar, input controls
+├── features/           # Domain-driven feature modules
+│   ├── categories/     # Category API & filter components
+│   └── products/       # Product cards, grids, modals, hooks, types
+├── services/           # Axios API client & interceptors
+├── types/              # Common TypeScript definitions
+└── utils/              # Currency formatting & helper functions
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+---
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+## 🚀 Quick Start (Local Development)
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+1. **Clone the repository:**
+   ```bash
+   git clone https://github.com/mmy-lana/fake-e-commerce-product-catalog.git
+   cd fake-e-commerce-product-catalog
+   ```
 
-```
+2. **Install dependencies:**
+   ```bash
+   npm install
+   ```
+
+3. **Start the development server:**
+   ```bash
+   npm run dev
+   ```
+
+4. **Build for production:**
+   ```bash
+   npm run build
