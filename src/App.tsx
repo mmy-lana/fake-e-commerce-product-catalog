@@ -1,122 +1,140 @@
-import { useState } from 'react'
-import reactLogo from './assets/react.svg'
-import viteLogo from './assets/vite.svg'
-import heroImg from './assets/hero.png'
-import './App.css'
+import React, { useState } from 'react';
+import { Layout, Typography, Select, Flex, Badge, Space } from 'antd';
+import { ShopOutlined, SortAscendingOutlined } from '@ant-design/icons';
+import { useProducts } from './features/products/hooks/useProducts';
+import { ProductGrid } from './features/products/components/ProductGrid';
+import { ProductDetailModal } from './features/products/components/ProductDetailModal';
+import { CategoryFilter } from './features/categories/components/CategoryFilter';
+import { SearchBar } from './components/molecules/SearchBar';
+import type { Product, SortOption } from './features/products/types';
+import './App.css';
 
-function App() {
-  const [count, setCount] = useState(0)
+const { Header, Content, Footer } = Layout;
+const { Title, Text, Paragraph } = Typography;
+
+export const App: React.FC = () => {
+  const {
+    products,
+    totalProductsCount,
+    categories,
+    loading,
+    categoriesLoading,
+    error,
+    selectedCategory,
+    searchQuery,
+    sortBy,
+    setSelectedCategory,
+    setSearchQuery,
+    setSortBy,
+    refetch,
+  } = useProducts();
+
+  const [selectedProduct, setSelectedProduct] = useState<Product | null>(null);
+  const [isModalOpen, setIsModalOpen] = useState<boolean>(false);
+
+  const handleOpenDetailModal = (product: Product) => {
+    setSelectedProduct(product);
+    setIsModalOpen(true);
+  };
+
+  const handleCloseDetailModal = () => {
+    setIsModalOpen(false);
+    setSelectedProduct(null);
+  };
 
   return (
-    <>
-      <section id="center">
-        <div className="hero">
-          <img src={heroImg} className="base" width="170" height="179" alt="" />
-          <img src={reactLogo} className="framework" alt="React logo" />
-          <img src={viteLogo} className="vite" alt="Vite logo" />
-        </div>
-        <div>
-          <h1>Get started</h1>
-          <p>
-            Edit <code>src/App.tsx</code> and save to test <code>HMR</code>
-          </p>
-        </div>
-        <button
-          type="button"
-          className="counter"
-          onClick={() => setCount((count) => count + 1)}
-        >
-          Count is {count}
-        </button>
-      </section>
+    <Layout style={{ minHeight: '100vh', background: '#f8fafc' }}>
+      <Header className="catalog-header">
+        <Flex align="center" gap="small">
+          <ShopOutlined style={{ fontSize: '24px', color: '#1677ff' }} />
+          <Title level={4} style={{ margin: 0, fontWeight: 700, letterSpacing: '-0.5px' }}>
+            STOREFRONT
+          </Title>
+        </Flex>
+        <Text type="secondary" style={{ fontSize: '13px' }}>
+          Product Catalog Demo (No Cart)
+        </Text>
+      </Header>
 
-      <div className="ticks"></div>
+      <div className="catalog-hero">
+        <Title level={2} className="catalog-hero-title">
+          Curated Product Collection
+        </Title>
+        <Paragraph className="catalog-hero-subtitle">
+          Explore high-quality merchandise sourced directly from FakeStore API
+        </Paragraph>
+      </div>
 
-      <section id="next-steps">
-        <div id="docs">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#documentation-icon"></use>
-          </svg>
-          <h2>Documentation</h2>
-          <p>Your questions, answered</p>
-          <ul>
-            <li>
-              <a href="https://vite.dev/" target="_blank">
-                <img className="logo" src={viteLogo} alt="" />
-                Explore Vite
-              </a>
-            </li>
-            <li>
-              <a href="https://react.dev/" target="_blank">
-                <img className="button-icon" src={reactLogo} alt="" />
-                Learn more
-              </a>
-            </li>
-          </ul>
+      <Content className="catalog-container">
+        <div className="filter-toolbar">
+          <Flex vertical gap="medium">
+            <Flex justify="space-between" align="center" wrap="wrap" gap="medium">
+              <SearchBar value={searchQuery} onChange={setSearchQuery} />
+              
+              <Space size="middle" wrap>
+                <CategoryFilter
+                  categories={categories}
+                  selectedCategory={selectedCategory}
+                  onSelectCategory={setSelectedCategory}
+                  loading={categoriesLoading}
+                />
+
+                <Space align="center">
+                  <Text strong style={{ fontSize: '14px', color: '#595959' }}>
+                    <SortAscendingOutlined style={{ marginRight: 6 }} />
+                    Sort By:
+                  </Text>
+                  <Select<SortOption>
+                    value={sortBy}
+                    onChange={setSortBy}
+                    style={{ width: 160 }}
+                    options={[
+                      { label: 'Featured', value: 'default' },
+                      { label: 'Price: Low to High', value: 'price-asc' },
+                      { label: 'Price: High to Low', value: 'price-desc' },
+                      { label: 'Highest Rated', value: 'rating-desc' },
+                    ]}
+                  />
+                </Space>
+              </Space>
+            </Flex>
+
+            <Flex align="center" justify="space-between" style={{ borderTop: '1px solid #f1f5f9', paddingTop: 12 }}>
+              <Space>
+                <Text type="secondary">Showing:</Text>
+                <Badge count={products.length} showZero overflowCount={999} style={{ backgroundColor: '#1677ff' }} />
+                <Text type="secondary">of {totalProductsCount} products</Text>
+              </Space>
+              
+              {selectedCategory !== 'all' && (
+                <Text type="secondary" style={{ fontSize: '13px' }}>
+                  Active filter: <Text strong style={{ textTransform: 'capitalize' }}>{selectedCategory}</Text>
+                </Text>
+              )}
+            </Flex>
+          </Flex>
         </div>
-        <div id="social">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#social-icon"></use>
-          </svg>
-          <h2>Connect with us</h2>
-          <p>Join the Vite community</p>
-          <ul>
-            <li>
-              <a href="https://github.com/vitejs/vite" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#github-icon"></use>
-                </svg>
-                GitHub
-              </a>
-            </li>
-            <li>
-              <a href="https://chat.vite.dev/" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#discord-icon"></use>
-                </svg>
-                Discord
-              </a>
-            </li>
-            <li>
-              <a href="https://x.com/vite_js" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#x-icon"></use>
-                </svg>
-                X.com
-              </a>
-            </li>
-            <li>
-              <a href="https://bsky.app/profile/vite.dev" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#bluesky-icon"></use>
-                </svg>
-                Bluesky
-              </a>
-            </li>
-          </ul>
-        </div>
-      </section>
 
-      <div className="ticks"></div>
-      <section id="spacer"></section>
-    </>
-  )
-}
+        <ProductGrid
+          products={products}
+          loading={loading}
+          error={error}
+          onRetry={refetch}
+          onSelectProduct={handleOpenDetailModal}
+        />
+      </Content>
 
-export default App
+      <ProductDetailModal
+        product={selectedProduct}
+        visible={isModalOpen}
+        onClose={handleCloseDetailModal}
+      />
+
+      <Footer className="catalog-footer">
+        STOREFRONT &copy; {new Date().getFullYear()} — Built with React, Ant Design & FakeStoreAPI
+      </Footer>
+    </Layout>
+  );
+};
+
+export default App;

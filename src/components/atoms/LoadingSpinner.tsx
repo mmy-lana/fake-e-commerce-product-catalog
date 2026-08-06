@@ -19,7 +19,7 @@ export const LoadingSpinner: React.FC<LoadingSpinnerProps> = ({
   const antIcon = <LoadingOutlined style={{ fontSize: size === 'large' ? 36 : 24 }} spin />;
 
   const content = (
-    <Spin indicator={antIcon} tip={tip} size={size}>
+    <Spin indicator={antIcon} description={tip} size={size}>
       <div style={{ padding: 24 }} />
     </Spin>
   );
