@@ -9,8 +9,3 @@ export const getProducts = async (category?: string): Promise<Product[]> => {
   const response = await apiClient.get<Product[]>(url);
   return response.data;
 };
-
-export const getProductById = async (id: number): Promise<Product> => {
-  const response = await apiClient.get<Product>(`/products/${id}`);
-  return response.data;
-};

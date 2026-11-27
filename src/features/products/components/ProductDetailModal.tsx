@@ -5,6 +5,10 @@ import { formatCurrency } from '../../../utils/formatCurrency';
 
 const { Title, Paragraph, Text } = Typography;
 
+// Local inline placeholder shown when a product image fails to load (UI-001).
+const IMAGE_FALLBACK =
+  "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160' viewBox='0 0 160 160'><rect x='1' y='1' width='158' height='158' rx='12' fill='%23fafafa' stroke='%23e5e7eb'/><g fill='none' stroke='%239ca3af' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'><rect x='52' y='48' width='56' height='44' rx='4'/><circle cx='66' cy='62' r='4'/><path d='M108 84l-16-14-28 26'/></g><text x='80' y='122' text-anchor='middle' font-family='sans-serif' font-size='13' fill='%239ca3af'>Image unavailable</text></svg>";
+
 interface ProductDetailModalProps {
   product: Product | null;
   visible: boolean;
@@ -55,6 +59,10 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
           <img
             src={product.image}
             alt={product.title}
+            onError={(e) => {
+              e.currentTarget.onerror = null;
+              e.currentTarget.src = IMAGE_FALLBACK;
+            }}
             style={{ maxHeight: 280, maxWidth: '100%', objectFit: 'contain' }}
           />
         </div>
@@ -64,19 +72,22 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
             <Tag color="blue" style={{ textTransform: 'capitalize', marginBottom: 8 }}>
               {product.category}
             </Tag>
-            <Title level={4} style={{ marginTop: 0, marginBottom: 12 }}>
+            <Title level={3} style={{ marginTop: 0, marginBottom: 12 }}>
               {product.title}
             </Title>
 
             <Flex align="center" gap="small" style={{ marginBottom: 16 }}>
               <Rate disabled allowHalf defaultValue={product.rating.rate} />
               <Text strong>{product.rating.rate}</Text>
-              <Text type="secondary">({product.rating.count} customer reviews)</Text>
+              <Text type="secondary">({product.rating.count} ratings)</Text>
             </Flex>
 
-            <Title level={3} style={{ color: '#1677ff', marginTop: 0, marginBottom: 16 }}>
+            <Text
+              strong
+              style={{ color: '#1677ff', fontSize: '24px', lineHeight: 1.4, display: 'block', marginTop: 0, marginBottom: 16 }}
+            >
               {formatCurrency(product.price)}
-            </Title>
+            </Text>
 
             <Divider style={{ margin: '12px 0' }} />
 
@@ -91,7 +102,7 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
               }}
             >
               <Text strong style={{ display: 'block', marginBottom: 8, color: '#334155' }}>
-                Product Specifications:
+                Description:
               </Text>
               {formattedSentences.length > 1 ? (
                 <ul style={{ paddingLeft: '20px', margin: 0, color: '#475569', fontSize: '14px', lineHeight: '1.6' }}>
@@ -112,11 +123,14 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
           <div>
             <Divider style={{ margin: '12px 0' }} />
             <Flex align="center" justify="space-between">
-              <Badge status="success" text="In Stock (Catalog Mode)" />
+              <Badge status="success" text="In Stock (sample data)" />
               <Text type="secondary" style={{ fontSize: 12 }}>
-                SKU: FAKESTORE-{product.id}
+                SKU: FAKESTORE-{product.id} (sample)
               </Text>
             </Flex>
+            <Text type="secondary" style={{ fontSize: 12, display: 'block', marginTop: 4 }}>
+              Stock status and SKU are sample data; the source API does not provide them.
+            </Text>
           </div>
         </Flex>
       </Flex>

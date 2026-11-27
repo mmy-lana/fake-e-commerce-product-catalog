@@ -47,7 +47,7 @@ export const App: React.FC = () => {
       <Header className="catalog-header">
         <Flex align="center" gap="small">
           <ShopOutlined style={{ fontSize: '24px', color: '#1677ff' }} />
-          <Title level={4} style={{ margin: 0, fontWeight: 700, letterSpacing: '-0.5px' }}>
+          <Title level={1} style={{ margin: 0, fontWeight: 700, letterSpacing: '-0.5px', fontSize: '20px', lineHeight: 1.4 }}>
             STOREFRONT
           </Title>
         </Flex>
@@ -87,6 +87,7 @@ export const App: React.FC = () => {
                   <Select<SortOption>
                     value={sortBy}
                     onChange={setSortBy}
+                    aria-label="Sort products"
                     style={{ width: 160 }}
                     options={[
                       { label: 'Featured', value: 'default' },

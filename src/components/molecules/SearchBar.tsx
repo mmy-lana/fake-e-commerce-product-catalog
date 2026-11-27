@@ -1,5 +1,6 @@
 import React from 'react';
-import { Input } from 'antd';
+import { Input, Button } from 'antd';
+import { SearchOutlined } from '@ant-design/icons';
 import type { BaseComponentProps } from '../../types/common';
 
 const { Search } = Input;
@@ -27,6 +28,7 @@ export const SearchBar: React.FC<SearchBarProps> = ({
       onSearch={(val) => onChange(val)}
       allowClear
       loading={loading}
+      enterButton={<Button aria-label="Search" icon={<SearchOutlined />} />}
       className={className}
       style={{ maxWidth: 400, width: '100%', ...style }}
       aria-label="Search products"

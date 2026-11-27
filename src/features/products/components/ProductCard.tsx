@@ -7,6 +7,10 @@ import type { BaseComponentProps } from '../../../types/common';
 
 const { Title, Text } = Typography;
 
+// Local inline placeholder shown when a product image fails to load (UI-001).
+const IMAGE_FALLBACK =
+  "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160' viewBox='0 0 160 160'><rect x='1' y='1' width='158' height='158' rx='12' fill='%23fafafa' stroke='%23e5e7eb'/><g fill='none' stroke='%239ca3af' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'><rect x='52' y='48' width='56' height='44' rx='4'/><circle cx='66' cy='62' r='4'/><path d='M108 84l-16-14-28 26'/></g><text x='80' y='122' text-anchor='middle' font-family='sans-serif' font-size='13' fill='%239ca3af'>Image unavailable</text></svg>";
+
 interface ProductCardProps extends BaseComponentProps {
   product: Product;
   onViewDetails: (product: Product) => void;
@@ -58,6 +62,10 @@ export const ProductCard: React.FC<ProductCardProps> = ({
           <img
             alt={product.title}
             src={product.image}
+            onError={(e) => {
+              e.currentTarget.onerror = null;
+              e.currentTarget.src = IMAGE_FALLBACK;
+            }}
             style={{
               maxHeight: '100%',
               maxWidth: '100%',
@@ -74,9 +82,9 @@ export const ProductCard: React.FC<ProductCardProps> = ({
             {product.category}
           </Tag>
           <Title
-            level={5}
+            level={3}
             ellipsis={{ rows: 2 }}
-            style={{ marginBottom: 8, marginTop: 4, minHeight: 44, fontSize: '15px' }}
+            style={{ marginBottom: 8, marginTop: 4, minHeight: 44, fontSize: '15px', fontWeight: 600 }}
           >
             {product.title}
           </Title>

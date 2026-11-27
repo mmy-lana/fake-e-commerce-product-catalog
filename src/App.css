@@ -58,3 +58,48 @@
   margin-top: auto;
   color: #64748b;
 }
+
+/* A11y-004: raise interactive control heights to 44 px (WCAG 2.5.5 target size)
+   on touch/mobile breakpoints (≤ 576 px). !important overrides antd's hashed
+   cssinjs selectors, which are injected at runtime with higher specificity. */
+@media (max-width: 576px) {
+  .ant-btn {
+    height: 44px !important;
+    min-height: 44px !important;
+    min-width: 44px !important;
+  }
+
+  .ant-input-affix-wrapper,
+  .ant-input {
+    height: 44px !important;
+    min-height: 44px !important;
+  }
+
+  .ant-input-clear-icon {
+    width: 44px !important;
+    height: 44px !important;
+    display: inline-flex !important;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .ant-input-clear-icon-hidden {
+    display: none !important;
+  }
+
+  .ant-select,
+  .ant-select .ant-select-content {
+    height: 44px !important;
+    min-height: 44px !important;
+  }
+
+  .ant-select .ant-select-input {
+    height: 44px !important;
+    line-height: 42px !important;
+  }
+
+  .ant-modal-close {
+    width: 44px !important;
+    height: 44px !important;
+  }
+}

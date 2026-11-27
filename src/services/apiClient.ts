@@ -1,4 +1,4 @@
-import axios, { type AxiosInstance, AxiosError, type InternalAxiosRequestConfig, type AxiosResponse } from 'axios';
+import axios, { type AxiosInstance, AxiosError, type AxiosResponse } from 'axios';
 
 const BASE_URL = 'https://fakestoreapi.com';
 
@@ -10,15 +10,6 @@ export const apiClient: AxiosInstance = axios.create({
     Accept: 'application/json',
   },
 });
-
-apiClient.interceptors.request.use(
-  (config: InternalAxiosRequestConfig) => {
-    return config;
-  },
-  (error: AxiosError) => {
-    return Promise.reject(error);
-  }
-);
 
 apiClient.interceptors.response.use(
   (response: AxiosResponse) => {
